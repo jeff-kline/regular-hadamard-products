@@ -1,11 +1,14 @@
-# R-02 report (INTERIM, run in progress at handback)
+# R-02 report: all pinned statements proved
 
 No statement or definition text changed (only `sorry` bodies replaced, imports added).
-New helper files: Reidx, ProdSign, Corr, GS (lean/RegProd/).
+Helper files: lean/RegProd/Reidx.lean, ProdSign.lean, Corr.lean, GS.lean.
 
-CI runs (2 of 8 used):
-- 49115207662, commit "R-02: proofs for Instance3, ...", 3m40s, FAILURE. Causes: missing imports (Fin.sum_univ_four needs Mathlib.Algebra.BigOperators.Fin; linear_combination needs Mathlib.Tactic) and one wrong `show` in GS.sumT. ProdSign.lean and Reidx.lean showed no errors; Instance3/Statements/Theorems were not reached (blocked by Corr/GS failures).
-- 49115619206, commit "R-02: add Mathlib.Tactic and BigOperators.Fin imports, fix sumT", result pending when handed back.
+CI (3 of 8 runs):
+- 49115207662: failed 3m40s (missing imports Mathlib.Tactic, BigOperators.Fin; wrong `show` in sumT).
+- 49115619206: failed (GS rowsum/colsum: fin_cases leaves <0,_> numerals that blk lemmas do not match).
+- 49116001960 (commit "R-02: numeral lemmas for row/column sums"): SUCCESS, 3m24s. No `sorry` warnings, no errors.
 
-Per-declaration status: all written, none yet confirmed compiling except ProdSign/Reidx (no errors in run 1). Unverified: Corr (correlation identity, Prop 4 both directions, parity), GS (Lemma 3), Statements bodies, Theorems, Instance3 (decide +kernel, instance3_regular).
-Numerics (system-independent, venv Python): q3 data satisfies all hypotheses; the identity sum = aU*aA - cU*eA, the pointwise 8-term decomposition, and the GS array (order 36 regular, sums 6) all checked.
+`#print axioms` for gs_regular, prodF_sign_and_sum, prodF_complementary_of_right, right_of_prodF_complementary, regular_of_product, U3_concentrated, A3_sign, A3_complementary, A3_sums, A3_right, instance3_regular: all [propext, Classical.choice, Quot.sound]. No sorryAx, no native_decide (Instance3 uses `decide +kernel`).
+
+Proof routes: Prop 4 via correlation identity (corr_identity: sum = aU*aA - cU*eA, pointwise 8-term ring identity, reflection reindexing), eA = 0 <-> RightCondition, parity lemma cU_odd for necessity; Lemma 3 via explicit 16-case array, Gram blocks by reindexing lemmas.
+Attempts: each of ProdSign/Corr/GS written once; two fix cycles total (imports, sumT show, numeral lemmas).
