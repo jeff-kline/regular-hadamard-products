@@ -9,7 +9,7 @@ export TZ = UTC
 # Runs every check below and compares each output with its pinned transcript.
 verify: periods products design tables
 
-# The five eight-class field certificates of Section 5 (C++17, no libraries).
+# The five eight-class field certificates of Section 6 (C++17, no libraries).
 periods:
 	@mkdir -p build
 	@$(CXX) -std=c++17 -O3 code/periods.cpp -o build/periods

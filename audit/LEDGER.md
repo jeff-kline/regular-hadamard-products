@@ -19,11 +19,18 @@ Reviews are process-separated AI reviews, not independent expert peer review. Fi
 | Root-agent GitHub prior-art searches | Partial; see [search log](P1-SEARCH-LOG.md) |
 | Release edits to the paper | Version 0.1.0 and date on the title page and in the header and footer; standard Role of AI section; abstract revised (pending author approval) |
 
+## Process-separated audits, 13 December 2026
+
+| Audit | Model | Outcome | Disposition |
+| --- | --- | --- | --- |
+| Cold proof audit of the whole paper | Claude Opus, fresh context, own finite-field code | No errors. Every proof re-derived by hand or with sympy; products checked at eleven small pairs, full matrices at orders 324 and 1764, Theorem 9 design assembled at order 72. Gaps: the signed cyclic shift in the proof of Theorem 2 was undefined; Proposition 11 named "the four functions of Lemma 6" where it treats only the right factor; Theorem 10 rests on Corollary 8 of the 933 paper. Unchecked: the row 63258551 (too slow), the source conventions of Holzmann and Kharaghani | Shift defined and Proposition 11 scoped. Theorem 10: the map $(a,b,c,d)\mapsto(d,c,b,a)$ sends the norm equation and $Q$ to equations (norm) and (relative) of the 933 paper and $P$ to minus its equation (fixedword), so its Corollary 8 applies as cited |
+| Citation and prior-art audit | Claude Sonnet, fresh context | Section 10's separation survives the theorem statements of the 2003 and 2007 papers; all nine values and 933 are on the 2007 list. Errors: "amicability with a matching [Definition 1]" (the definition has no matching); the odd-order question is Holzmann and Kharaghani's conjecture; Theorem 4's hypotheses incomplete in Section 10; the prior-art record misnamed the 2003 Proposition 11 and cited a nonexistent Theorem 9 of the 2013 paper. Mechanism: Cooper–Wallis 1972 block substitution; constant row sums already in the 2003 theorems. No later infinite family of weakly amicable $T$-matrices found | All fixed in the paper and in PRIOR-ART.md; Cooper–Wallis cited; the "abstracts" comparison replaced by a comparison with the stated theorems |
+| Claims-consistency audit | Claude Sonnet, fresh context | All numbers recomputed correct. Error: the abstract and README dropped "prime power" from the values of $r$ in Theorem 2. Overclaims: Proposition 11 credited with the symmetry argument; Theorem 9's scope missing from the README. Inconsistencies: the "abstracts" comparison, process wording in records, a stale filename and Hexagon link in PRIOR-ART.md, the Makefile section number | Abstract fix approved by the author and applied; the rest fixed. The Holzmann–Kharaghani attribution of odd orders up to 21 is kept, on the 2013 paper's Lemma 1 |
+
+The author then approved a statement in the abstract and introduction that the nine orders are believed new, qualified by the sources searched.
+
 ## Pending before the candidate is frozen
 
-1. Author approval of the abstract and README introduction.
-2. Cold proof audit, priority order: Proposition 4 (both directions), Lemma 6 and the proof of Theorem 1, Theorem 9 and the design step, Lemma 5 (the Fourier calculation), Lemma 7, the right factors at 7 and 23 and for $r\equiv 1\pmod 4$ in Section 7, Proposition 11, Theorem 10.
-3. Claims-consistency audit of README, abstract, introduction, Section 10 and this record.
-4. Citation audit: theorem numbers and hypotheses in Xia–Xia–Seberry 2003 (Theorems 3 and 4, Proposition 5) and 2007 (Corollary 3, Section 4.2); Definitions 1 and 3, Theorem 5 and the Appendix of Xia–Seberry–Xia–Zhang 2013; Holzmann–Kharaghani 2008; Seberry–Yamada Theorem 7.4; Chowdhury Theorem 6.6; replace the comparison with abstracts in Section 10 by a comparison with the stated theorems.
-5. Prior-art check of the product mechanism against Turyn 1974 and Craigen–Holzmann–Kharaghani 2002, and of Theorem 9 against work on Plotkin arrays after 2013.
-6. Replay from a clean extraction of the candidate commit.
+1. Final claims re-check of the integrated text (abstract, introduction, README, Section 10, Section 11).
+2. Pre-publication prior-art rescan, including the rate-limited GitHub searches and Hexagon, aiXiv and arXiv listings.
+3. Replay from a clean extraction of the candidate commit.
