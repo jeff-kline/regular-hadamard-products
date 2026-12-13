@@ -6,8 +6,11 @@ namespace RegProd
 
 open Finset
 
-/-- Product theorem: a concentrated system at `t` and a right input at `r` give a
-regular Hadamard matrix of order `4 (t r)²` with common sum `2 t r`. -/
+/-- General product theorem, the reduction of Section 7 of the paper (Proposition 4 with
+Lemma 3): a concentrated system at `t` and a right input at `r` give a regular Hadamard
+matrix of order `4 (t r)²` with common sum `2 t r`. This is not Theorem 1 or Theorem 2:
+those also need the constructions of the inputs (Lemma 6 and Section 7), which are not
+formalized here. `RightCondition` is the paper's matrix form of condition (right). -/
 theorem regular_of_product {V G : Type*} [AddCommGroup V] [Fintype V] [DecidableEq V]
     [AddCommGroup G] [Fintype G] [DecidableEq G]
     (t r : ℕ) (U : V → Fin 4 → ℤ) (hU : IsConcentrated t U)
