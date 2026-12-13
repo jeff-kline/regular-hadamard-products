@@ -1,0 +1,35 @@
+name: Lean
+on:
+  push:
+    branches: [lean, 'lean-*']
+    paths:
+      - 'lean/**.lean'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - 'lean/lean-toolchain'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          build: false
+          use-github-cache: false
+      - name: Build RegProd only
+        working-directory: lean
+        run: lake build RegProd
+      - name: Pin statements and print axioms
+        working-directory: lean
+        run: lake env lean RegProdAudit.lean
