@@ -1,4 +1,6 @@
 import RegProd.Defs
+import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
 
 /-! Shared small lemmas: reindexing sums by a bijection, sign negation. -/
 

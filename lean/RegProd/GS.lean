@@ -21,7 +21,7 @@ theorem sumS (F : G → Fin 4 → ℤ) (i : Fin 4) (u : G) : ∑ w, F (-u - w) i
     (fun x => by show -u - (-u - x) = x; abel) (fun x => F x i)
 
 theorem sumT (F : G → Fin 4 → ℤ) (i : Fin 4) (u : G) : ∑ w, F (u + w) i = ∑ x, F x i :=
-  sum_reidx (fun w => u + w) (fun x => x - u) (fun x => by show x - u + u = x; abel)
+  sum_reidx (fun w => u + w) (fun x => x - u) (fun x => by show u + x - u = x; abel)
     (fun x => by show u + (x - u) = x; abel) (fun x => F x i)
 
 theorem csD (F : G → Fin 4 → ℤ) (i : Fin 4) (w : G) : ∑ u, F (w - u) i = ∑ x, F x i :=
