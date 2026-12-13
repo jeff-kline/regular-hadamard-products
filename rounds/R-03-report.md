@@ -1,8 +1,8 @@
 # R-03 report (Tier B: machinery, definitions, statements with sorry)
 
 Model: Claude Sonnet 5.5 lane. CI runs used: 2 of 4 (Tier B total 2 of 20).
-- 49119641080, commit 7d? (first R-03 commit), 4m24s, FAILED: Build.lean needed `noncomputable section` (Plane.expo is noncomputable). Plane files compiled.
-- 49120132955, "Build.lean: noncomputable section", 4m12s, SUCCESS. Only warnings: `sorry` in TierB.lean, linter notes in copied files.
+- 49119641080, commit 18f73a7, 4m24s, FAILED: Build.lean needed `noncomputable section` (Plane.expo is noncomputable). Plane files compiled.
+- 49120132955, commit b2b636f, 4m12s, SUCCESS. Only warnings: `sorry` in TierB.lean, linter notes in copied files.
 
 ## Copied from PPS (J. Kline, v0.2.0, doi:10.5281/zenodo.25078834, GPL-3.0-only), credit header in each file
 Namespace PPSq -> RegProd.Plane, imports adjusted, proofs unchanged, `section` wrappers added.
