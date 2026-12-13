@@ -2,6 +2,8 @@
 
 Jeffery Kline
 
+**Status.** Release candidate for version 0.1.0. Public release and permanent archival citation are pending. [Release record](ADMISSION.md)
+
 We construct regular Hadamard matrices of order $4(pr)^2$ whenever $p$ and $r$ are prime powers congruent to 3 modulo 8. The Kronecker product of regular matrices of orders $4p^2$ and $4r^2$ has order $16(pr)^2$, four times as large. We instead combine a concentrated system of $T$-matrices on one finite plane with four sign functions on another before forming the Hadamard matrix.
 
 One identity between cross-correlations of the four sign functions makes the construction work with every concentrated system on a finite abelian group. For this product formula the identity is also necessary when the system has odd order greater than one. This gives regular Hadamard matrices of order $4(tr)^2$ whenever $t$ admits a concentrated system and $r$ is a prime power congruent to 3 modulo 8, or $r=7$ or $23$. The values $t=23$ and $t=311$ are examples.
@@ -31,8 +33,6 @@ Xia and Liu constructed supplementary difference sets for prime powers congruent
 [Read the paper](paper/main.pdf) or [inspect the TeX source](paper/main.tex). Section 2 sets up the four functions and the Goethals–Seidel array, Section 3 proves the cross-correlation test, Section 4 computes the Fourier transform on a finite plane, Section 5 gives the two factors of Theorem 1, Section 6 the eight-class left factors, Section 7 the proof of Theorem 2, Section 8 weak amicability, Section 9 the count, Section 10 the comparison with earlier product theorems, and Section 11 the examples and checks. The proofs do not use the computations.
 
 Run `make verify PYTHON=/path/to/python3` (Python 3.9 or later with NumPy, a C++17 compiler, about 20 seconds on one core). It recomputes the five field certificates of Section 6, checks the polynomial identities, the nine examples by exact modular transforms, both orientations of 11 and 23, a nonprime field and the full Gram matrix at order 324, checks weak amicability at orders 9, 121, 361 and 729 and the order-72 design coefficient by coefficient, and compares every printed sign string and table row with the scripts. Each output is compared with its pinned transcript. Run `make paper` with pdfLaTeX to rebuild the paper. [Verification details](VERIFICATION.md)
-
-**Status.** Local release candidate for version 0.1.0. Public release and permanent archival citation are pending. [Release record](ADMISSION.md)
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. Independent human expert review remains open. [Audit ledger](audit/LEDGER.md)
 
