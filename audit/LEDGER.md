@@ -29,8 +29,12 @@ Reviews are process-separated AI reviews, not independent expert peer review. Fi
 
 The author then approved a statement in the abstract and introduction that the nine orders are believed new, qualified by the sources searched.
 
-## Pending before the candidate is frozen
+## Final checks before publication, 13 December 2026
 
-1. Final claims re-check of the integrated text (abstract, introduction, README, Section 10, Section 11).
-2. Pre-publication prior-art rescan, including the rate-limited GitHub searches and Hexagon, aiXiv and arXiv listings.
-3. Replay from a clean extraction of the candidate commit.
+| Check | Who | Outcome | Disposition |
+| --- | --- | --- | --- |
+| Claims re-check of the integrated text | Claude Sonnet, fresh context | All numbers, lists, quantifiers, cross-references and status records consistent. Wording: Holzmann–Kharaghani "up to 21" lacked its secondary source; two Crnković sentences disagreed with "not available to us"; README "(Theorem 3)" did not say whose; one unqualified "What is new here" | Applied: cite the 2013 paper's Lemma 1; Crnković sentences aligned; "their Theorem 3/4 of Xia, Xia and Seberry"; "as far as we know". Not applied: the abstract's Theorem 2 omits the classical case $r\equiv1\pmod 4$ (understatement, approved abstract) |
+| Pre-publication prior-art rescan | Root agent (GitHub); Claude Sonnet, fresh context (web) | No overlap found; see [search log](P1-SEARCH-LOG.md) | Crnković 2018 list still inaccessible |
+| Clean-extraction replay of e41ef20 | Root agent | `make verify`: periods, products, design, tables MATCH (24 s); `make paper` twice: PDF identical to the recorded hash | Pass |
+
+Remaining before the repository becomes public: the author's decision on Crnković's 2018 list (obtain it, or accept the gap).
