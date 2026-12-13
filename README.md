@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.0.1, which tightens the description of the Lean formalization's scope; see [Corrections](CORRECTIONS.md). Version 1.0.0: [tag](https://github.com/jeff-kline/regular-hadamard-products/releases/tag/v1.0.0) · [doi:10.5281/zenodo.25166206](https://doi.org/10.5281/zenodo.25166206). [Release record](ADMISSION.md)
+**Status: version 1.0.1 admitted 2026-12-13.** It corrects the description of the Lean formalization's scope in version 1.0.0; see [Corrections](CORRECTIONS.md). The archive has been verified. Independent expert review is pending. [Release record](ADMISSION.md)
 
 We construct regular Hadamard matrices of order $4(pr)^2$ whenever $p$ and $r$ are prime powers congruent to 3 modulo 8. The Kronecker product of regular matrices of orders $4p^2$ and $4r^2$ has order $16(pr)^2$, four times as large. We instead combine a concentrated system of $T$-matrices on one finite plane with four sign functions on another before forming the Hadamard matrix.
 
@@ -38,5 +38,9 @@ Run `make verify PYTHON=/path/to/python3` (Python 3.9 or later with NumPy, a C++
 The directory [`lean/`](lean/) proves Theorem 1 in Lean 4 with Mathlib: for all prime powers $p,r\equiv 3\pmod 8$ there is an integer matrix of order $4(pr)^2$ with entries $\pm1$, $HH^{\mathsf T}=4(pr)^2I$ and all row and column sums $2pr$. Six further statements give the orders for $k=209$, 473, 649, 737, 817 and 913 as numerals. It also proves Lemma 3, Proposition 4 in both directions, the reduction at the start of Section 7, Lemma 5 for $h=4$ (with the opposite sign on the Gauss-sum term, from the reversed pairing) and Lemma 6. Theorem 2 is not stated in Lean; its case of a prime power $r\equiv 3\pmod 8$ follows from the reduction and Lemma 6. Its other cases, Section 6, Theorems 9 and 10, Proposition 11 and the computations are not formalized. Every formal theorem depends only on Lean's standard axioms. Run `make lean` with [elan](https://github.com/leanprover/elan) installed to build it and print the axiom report; the workflow `.github/workflows/lean.yml` runs the same build on GitHub. [Lean README](lean/README.md) · [Statement review](audit/lean-fidelity.md)
 
 Jeffery Kline directed the work and used AI in deriving, checking, formalizing and writing it. Independent human expert review remains open. [Audit ledger](audit/LEDGER.md)
+
+## Citation
+
+Jeffery Kline, *Regular Hadamard matrices from products of two prime powers*, version 1.0.1, [doi:10.5281/zenodo.25166454](https://doi.org/10.5281/zenodo.25166454). Version 1.0.0: [doi:10.5281/zenodo.25166206](https://doi.org/10.5281/zenodo.25166206). All versions: [doi:10.5281/zenodo.25166205](https://doi.org/10.5281/zenodo.25166205). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
