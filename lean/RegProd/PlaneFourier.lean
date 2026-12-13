@@ -132,8 +132,9 @@ theorem corr_of_flat {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive) (f : F × F →
   by_cases hs : s = 0
   · rw [if_pos hs] at hc ⊢
     exact_mod_cast sub_eq_zero.mp hc
-  · rw [if_neg hs] at hc ⊢
-    simpa using hc
+  · rw [if_neg hs, sub_zero] at hc
+    rw [if_neg hs]
+    exact_mod_cast hc
 
 def Dfun (f : F × F → Fin 4 → ℤ) (s : F × F) : ℤ :=
   ∑ x, (f x 0 * f (x + s) 2 - f x 1 * f (x + s) 3)

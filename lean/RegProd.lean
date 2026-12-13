@@ -19,3 +19,6 @@ import RegProd.KFacts
 import RegProd.Fourier5
 import RegProd.FieldAux
 import RegProd.PlaneFourier
+import RegProd.KShape
+import RegProd.Inputs
+import RegProd.Inputs2
