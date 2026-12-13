@@ -292,35 +292,45 @@ theorem gram_off (p p' : Fin 4) (h : p ≠ p') : gram F p p' u u' = 0 := by
 
 theorem rowsum {F : G → Fin 4 → ℤ} {k : ℕ} (hs : ∀ i, ∑ x, F x i = (k : ℤ)) (u : G) (p : Fin 4) :
     ∑ q : Fin 4, ∑ w : G, blk F p q u w = 2 * (k : ℤ) := by
+  have r0 : ∑ q : Fin 4, ∑ w : G, blk F 0 q u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk00, blk01, blk02, blk03, Finset.sum_neg_distrib,
+      sumD, sumS, sumT, hs]
+    ring
+  have r1 : ∑ q : Fin 4, ∑ w : G, blk F 1 q u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk10, blk11, blk12, blk13, Finset.sum_neg_distrib,
+      sumD, sumS, sumT, hs]
+    ring
+  have r2 : ∑ q : Fin 4, ∑ w : G, blk F 2 q u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk20, blk21, blk22, blk23, Finset.sum_neg_distrib,
+      sumD, sumS, sumT, hs]
+    ring
+  have r3 : ∑ q : Fin 4, ∑ w : G, blk F 3 q u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk30, blk31, blk32, blk33, Finset.sum_neg_distrib,
+      sumD, sumS, sumT, hs]
+    ring
   fin_cases p
-  · simp only [Fin.sum_univ_four, blk00, blk01, blk02, blk03, Finset.sum_neg_distrib,
-      sumD, sumS, sumT, hs]
-    ring
-  · simp only [Fin.sum_univ_four, blk10, blk11, blk12, blk13, Finset.sum_neg_distrib,
-      sumD, sumS, sumT, hs]
-    ring
-  · simp only [Fin.sum_univ_four, blk20, blk21, blk22, blk23, Finset.sum_neg_distrib,
-      sumD, sumS, sumT, hs]
-    ring
-  · simp only [Fin.sum_univ_four, blk30, blk31, blk32, blk33, Finset.sum_neg_distrib,
-      sumD, sumS, sumT, hs]
-    ring
+  exacts [r0, r1, r2, r3]
 
 theorem colsum {F : G → Fin 4 → ℤ} {k : ℕ} (hs : ∀ i, ∑ x, F x i = (k : ℤ)) (w : G) (q : Fin 4) :
     ∑ p : Fin 4, ∑ u : G, blk F p q u w = 2 * (k : ℤ) := by
+  have c0 : ∑ p : Fin 4, ∑ u : G, blk F p 0 u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk00, blk10, blk20, blk30, Finset.sum_neg_distrib,
+      csD, csS, csT, hs]
+    ring
+  have c1 : ∑ p : Fin 4, ∑ u : G, blk F p 1 u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk01, blk11, blk21, blk31, Finset.sum_neg_distrib,
+      csD, csS, csT, hs]
+    ring
+  have c2 : ∑ p : Fin 4, ∑ u : G, blk F p 2 u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk02, blk12, blk22, blk32, Finset.sum_neg_distrib,
+      csD, csS, csT, hs]
+    ring
+  have c3 : ∑ p : Fin 4, ∑ u : G, blk F p 3 u w = 2 * (k : ℤ) := by
+    simp only [Fin.sum_univ_four, blk03, blk13, blk23, blk33, Finset.sum_neg_distrib,
+      csD, csS, csT, hs]
+    ring
   fin_cases q
-  · simp only [Fin.sum_univ_four, blk00, blk10, blk20, blk30, Finset.sum_neg_distrib,
-      csD, csS, csT, hs]
-    ring
-  · simp only [Fin.sum_univ_four, blk01, blk11, blk21, blk31, Finset.sum_neg_distrib,
-      csD, csS, csT, hs]
-    ring
-  · simp only [Fin.sum_univ_four, blk02, blk12, blk22, blk32, Finset.sum_neg_distrib,
-      csD, csS, csT, hs]
-    ring
-  · simp only [Fin.sum_univ_four, blk03, blk13, blk23, blk33, Finset.sum_neg_distrib,
-      csD, csS, csT, hs]
-    ring
+  exacts [c0, c1, c2, c3]
 
 /-! ### The theorem -/
 
