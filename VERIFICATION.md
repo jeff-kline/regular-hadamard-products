@@ -1,0 +1,20 @@
+# Reproducing the paper
+
+From the repository root run `make verify PYTHON=/path/to/python3`. It needs make, Python 3.9 or later with NumPy, and a C++17 compiler; no downloads or searches are needed. It runs on one core in about 20 seconds and uses about 64 MB for the largest character table. Each target compares its complete output with a pinned transcript in [`evidence/`](evidence) and prints a MATCH line. Run Python with assertions enabled (no `-O`); the scripts refuse to run otherwise.
+
+- `make periods` compiles [`code/periods.cpp`](code/periods.cpp) and recomputes the five rows of the table in Section 6. For each prime it checks primality and $p\equiv 7\pmod{16}$, iterates the generator to its first return to the base field, accumulates the eight period sums, and checks the norm equation and both quadratic equations of Lemma 7. [Transcript](evidence/periods.txt)
+- `make products` runs [`code/verify_products.py`](code/verify_products.py). It checks the polynomial identities of Lemmas 6 and 7 on the coordinate vectors and their pairwise sums, the right inputs at 7 and 23, the nine examples of Section 11 by exact modular transforms modulo a prime greater than twice the order, both orientations of 11 and 23, a nonprime field at $27\cdot 11$, and the full matrix and Gram matrix at order 324. [Transcript](evidence/products.txt)
+- `make design` runs [`code/verify_design.py`](code/verify_design.py). It checks the coefficient identities of Theorem 9, weak amicability and the $T$-matrix identity at orders 9, 121, 361 and 729, and the eight-variable design of order 72 coefficient by coefficient. [Transcript](evidence/design.txt)
+- `make tables` runs [`code/check_tables.py`](code/check_tables.py). It compares the 48 printed sign strings with the verification script, the five period rows with the C++ transcript, and the nine example rows with the correlation transcript. [Transcript](evidence/tables.txt)
+
+The checks share their data with the paper; they confirm the printed tables and the stated identities, and no proof in the paper depends on them.
+
+Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages geometry, amsmath, amsthm, amssymb, booktabs, xcolor, fancyhdr, hyperref), using three passes and a fixed timestamp.
+
+The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
+
+## Candidate replay
+
+The December 13 candidate checks used GNU Make 3.81, Apple clang 21.0.0, Python 3.9.6 with NumPy 2.0.2, and pdfTeX 1.40.22 (TeX Live 2021). The four targets took about 6, 12, 2 and 0.1 seconds on one core and matched their transcripts, which were produced in the drafting workspace. Two builds of the PDF were byte-identical. A replay from a clean extraction of the candidate commit remains to be run. [Audit ledger](audit/LEDGER.md)
+
+The reading copy `paper/main.pdf` has SHA-256 `c766358f7ef80b30a73c7b1fbcffae7d28cd94778ad792c37db8eea697d47087`.

@@ -1,0 +1,3 @@
+All 48 sign strings match the verification script.
+All five generator and period rows match the C++ output.
+All nine numerical rows match the exact correlation checks.

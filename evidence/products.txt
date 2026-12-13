@@ -1,0 +1,51 @@
+Eight-class polynomial identities and input tables at 7,23 verified
+All polynomial coefficient checks passed
+field 3 classes 4 generator 1+i
+field 3 classes 4 generator 1+i
+k 9 order 324 margins 18 all 81 shifts verified modulo 739
+Full order 324 Gram and margins verified
+field 11 classes 4 generator 3+i
+field 19 classes 4 generator 3+i
+k 209 order 174724 margins 418 all 43681 shifts verified modulo 351121
+field 27 classes 4 generator 3+i
+field 11 classes 4 generator 3+i
+k 297 order 352836 margins 594 all 88209 shifts verified modulo 706267
+field 11 classes 4 generator 3+i
+field 43 classes 4 generator 2+i
+k 473 order 894916 margins 946 all 223729 shifts verified modulo 1803077
+field 11 classes 4 generator 3+i
+field 59 classes 4 generator 3+i
+k 649 order 1684804 margins 1298 all 421201 shifts verified modulo 3370907
+field 11 classes 4 generator 3+i
+field 67 classes 4 generator 2+i
+k 737 order 2172676 margins 1474 all 543169 shifts verified modulo 4348301
+field 19 classes 4 generator 3+i
+field 43 classes 4 generator 2+i
+k 817 order 2669956 margins 1634 all 667489 shifts verified modulo 5351351
+field 11 classes 4 generator 3+i
+field 83 classes 4 generator 9+i
+k 913 order 3334276 margins 1826 all 833569 shifts verified modulo 6675857
+field 23 classes 8 generator 1/(1+2i)
+field 11 classes 4 generator 3+i
+k 253 order 256036 margins 506 all 64009 shifts verified modulo 512579
+field 23 classes 8 generator 1/(1+2i)
+field 19 classes 4 generator 3+i
+k 437 order 763876 margins 874 all 190969 shifts verified modulo 1528627
+field 23 classes 8 generator 1/(1+2i)
+field 43 classes 4 generator 2+i
+k 989 order 3912484 margins 1978 all 978121 shifts verified modulo 7852661
+field 11 classes 4 generator 3+i
+field 7 classes 8 generator 1/(1+2i)
+k 77 order 23716 margins 154 all 5929 shifts verified modulo 47741
+field 11 classes 4 generator 3+i
+field 23 classes 8 generator 1/(1+2i)
+k 253 order 256036 margins 506 all 64009 shifts verified modulo 512579
+field 7 classes 8 generator 1/(1+2i)
+field 23 classes 8 generator 1/(1+2i)
+k 161 order 103684 margins 322 all 25921 shifts verified modulo 208657
+field 23 classes 8 generator 1/(1+2i)
+field 7 classes 8 generator 1/(1+2i)
+k 161 order 103684 margins 322 all 25921 shifts verified modulo 208657
+field 23 classes 8 generator 1/(1+2i)
+field 23 classes 8 generator 1/(1+2i)
+k 529 order 1119364 margins 1058 all 279841 shifts verified modulo 2249309

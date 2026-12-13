@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the version used."
+title: "Regular Hadamard matrices from products of two prime powers"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/jeff-kline/regular-hadamard-products"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - Hadamard matrices
+  - regular Hadamard matrices
+  - Menon designs
+  - T-matrices
+  - orthogonal designs
+  - finite fields

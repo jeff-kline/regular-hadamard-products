@@ -1,0 +1,12 @@
+Eight-class polynomial identities and input tables at 7,23 verified
+All polynomial coefficient checks passed
+Design coefficient identities verified.
+field 3 classes 4 generator 1+i
+Weak amicability and T identities verified at order 9
+OD(72;9,9,9,9,9,9,9,9) verified coefficient by coefficient.
+field 11 classes 4 generator 3+i
+Weak amicability and T identities verified at order 121
+field 19 classes 4 generator 3+i
+Weak amicability and T identities verified at order 361
+field 27 classes 4 generator 3+i
+Weak amicability and T identities verified at order 729
