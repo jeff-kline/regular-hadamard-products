@@ -113,7 +113,8 @@ theorem isRegularHadamard_reindex {ι κ : Type*} [Fintype ι] [DecidableEq ι] 
       exact Matrix.submatrix_mul_equiv H H.transpose e.symm e.symm e.symm
     rw [hg, h2]
     ext a b
-    simp [hc, Matrix.one_apply]
+    have hab : e.symm a = e.symm b ↔ a = b := e.symm.injective.eq_iff
+    simp only [Matrix.submatrix_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, hc, hab]
   · show ∑ j, H (e.symm i) (e.symm j) = s
     exact (Equiv.sum_comp e.symm (fun j => H (e.symm i) j)).trans (h3 _)
   · show ∑ i, H (e.symm i) (e.symm j) = s

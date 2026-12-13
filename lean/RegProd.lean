@@ -18,3 +18,4 @@ import RegProd.Lines
 import RegProd.KFacts
 import RegProd.Fourier5
 import RegProd.FieldAux
+import RegProd.PlaneFourier
