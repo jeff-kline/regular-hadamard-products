@@ -6,3 +6,9 @@ import RegProd.GS
 import RegProd.Statements
 import RegProd.Theorems
 import RegProd.Instance3
+import RegProd.Plane.Defs
+import RegProd.Plane.Basic
+import RegProd.Plane.LineSquare
+import RegProd.Plane.Fourier
+import RegProd.Build
+import RegProd.TierB
