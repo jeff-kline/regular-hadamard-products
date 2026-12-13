@@ -12,6 +12,8 @@ Every `x ≠ 0` is `z^r` for `r = expo z x`; writing `r = (q+1) n + i` with `i <
 `z^(q+1) = c` with `η(c) = -1`, so `x = c^n • z^i` and `η(c^n) = (-1)^n`. With `i = j + 4 ℓ`
 (`j < 4`) the paper's value `(-1)^ℓ (H_j + η(u) Z_j)` is `(-1)^ℓ (H_j + (-1)^n Z_j)`. -/
 
+noncomputable section
+
 namespace RegProd
 
 open Finset
