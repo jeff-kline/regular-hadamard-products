@@ -2,7 +2,9 @@
 
 Current verdict: NOT YET ADMITTED
 
-December 13, 2026. This is the candidate for version 1.0.0 of *Regular Hadamard matrices from products of two prime powers*. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
+December 13, 2026. This is the candidate for version 1.0.1 of *Regular Hadamard matrices from products of two prime powers*. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
+
+Version 1.0.0 was tagged and archived on 13 December 2026 (tag `v1.0.0`, commit `b14a3f6`, [doi:10.5281/zenodo.25166206](https://doi.org/10.5281/zenodo.25166206); the Zenodo file is byte-identical to the GitHub tag archive, SHA-256 `241a3d9a63ca4947e4fc6ac77afdb6d13d11af73aecd793ad1eaae27d0a3aa6e`). It was not admitted: a cold claims check of its new Lean text found two loose descriptions of the formalization's scope, corrected in version 1.0.1 ([Corrections](CORRECTIONS.md)). The gates below apply to version 1.0.1.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Lean formalization
 
-This directory proves Theorem 1 of the paper in Lean 4 with Mathlib, together with Lemma 3, Proposition 4 in both directions, the reduction at the start of Section 7, Lemma 5 for $h=4$, Lemma 6, and six explicit orders. The cases $r=7,23$ and $r\equiv1\pmod 4$ of Theorem 2, Section 6, Theorems 9 and 10, Proposition 11 and the computations of Section 11 are not formalized.
+This directory proves Theorem 1 of the paper in Lean 4 with Mathlib, together with Lemma 3, Proposition 4 in both directions, the reduction at the start of Section 7, Lemma 5 for $h=4$ (with the opposite sign on the Gauss-sum term, from the reversed pairing), Lemma 6, and six explicit orders. Theorem 2 is not stated in Lean; its case of a prime power $r\equiv 3\pmod 8$ follows from the reduction and Lemma 6. Its other cases, Section 6, Theorems 9 and 10, Proposition 11 and the computations of Section 11 are not formalized.
 
 - `RegProd/Defs.lean` defines sign quadruples, complementarity, concentrated systems, condition (right) in its matrix form (`RightCondition`), regular Hadamard matrices and the product map of Proposition 4.
 - `RegProd/Statements.lean` and `RegProd/Theorems.lean` state and prove Lemma 3 (`gs_regular`), Proposition 4 (`prodF_sign_and_sum`, `prodF_complementary_of_right`, `right_of_prodF_complementary`) and the Section 7 reduction (`regular_of_product`). `RegProd/Instance3.lean` checks an explicit pair at $q=3$ (`instance3_regular`, order 324).
@@ -20,6 +20,6 @@ lake build RegProd
 lake env lean RegProdAudit.lean
 ```
 
-The toolchain is pinned in `lean-toolchain` (Lean v4.36.0) and Mathlib in `lake-manifest.json` (tag v4.36.0). The last command prints the axioms of each principal declaration; every one depends only on `propext`, `Classical.choice` and `Quot.sound`. The expected output is in `evidence/lean.txt`. The workflow `.github/workflows/lean.yml` runs the same build and fails on any placeholder or other axiom.
+The toolchain is pinned in `lean-toolchain` (Lean v4.36.0) and Mathlib in `lake-manifest.json` (tag v4.36.0). The last command prints the axioms of each principal declaration; every one depends only on `propext`, `Classical.choice` and `Quot.sound`. The expected output is in [`../evidence/lean.txt`](../evidence/lean.txt). The workflow `.github/workflows/lean.yml` runs the same build and fails on any placeholder or other axiom.
 
 [Statement review](../audit/lean-fidelity.md)

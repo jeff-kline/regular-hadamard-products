@@ -22,7 +22,8 @@ The Lean kernel checks that the proofs in `lean/` are correct. It does not check
 | `prodF_complementary_of_right`, `right_of_prodF_complementary` | Proposition 4, both directions (odd $t>1$ for the converse) | EQUAL |
 | `regular_of_product` | Section 7, first sentence | EQUAL to the reduction; not Theorem 2 |
 | `build`, `build2`, data tables, `Wfun`, `Kmat`, `fhat` | equation (build), Section 5 table, Lemma 5 | EQUAL; `fhat` pairs with $\psi(\det(y,d))$, reversed relative to the paper, so `lemma5_fourier` carries $-\eta(c)$ |
-| `lemma5_K`, `lemma5_fourier_zero`, `lemma5_fourier` | Lemma 5 for $h=4$ and the Section 5 display of $K$ | EQUAL |
+| `lemma5_K`, `lemma5_fourier_zero`, `lemma5_fourier` | Lemma 5 for $h=4$ and the Section 5 display of $K$ | EQUAL up to the reversed pairing, which flips the sign of the Gauss-sum term; $\overline G=-G$ and $\lvert G\rvert^2=q$ are not restated (the formalization proves $G^2=-q$) |
+| (none) | Theorem 2 | NOT STATED; its case $r\equiv3\pmod 8$ follows from `regular_of_product` and `right_input` |
 | `right_input`, `concentrated_input` | Lemma 6 | EQUAL (hypothesis `IsGen z` is stronger than the paper's condition on $g$, which only weakens the lemmas; generators exist) |
 | `theorem1`, `order_209` … `order_913` | Theorem 1; Section 11 | EQUAL |
 
