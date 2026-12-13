@@ -20,7 +20,7 @@ In [Xia, Xia and Seberry (2007), §4.2](https://documents.uow.edu.au/~jennie/WEB
 
 The six products 209, 473, 649, 737, 817 and 913 are all the products below 1000 of two distinct primes greater than 3 that are congruent to 3 modulo 8. The paper states that it believes the nine orders are new, on the basis recorded here.
 
-[Crnković (2018)](https://doi.org/10.1016/j.disc.2017.09.020) gives two direct constructions with parameters $m$ and $m+1$, where $m\equiv 3\pmod 4$; the nine parameters are $1\pmod 4$, which excludes those two direct applications only. The full text, including its list of 111 unresolved parameters, was not openly accessible at the time of writing (the publisher page requires a subscription; no author copy was found). To finish this check, compare each $k$ with the printed list; for any missing $k$, identify the earlier construction.
+[Crnković (2018)](https://doi.org/10.1016/j.disc.2017.09.020) gives two direct constructions with parameters $m$ and $m+1$, where $m\equiv 3\pmod 4$; the nine parameters are $1\pmod 4$, which excludes those two direct applications only. The author supplied the publisher PDF on 2026-12-13. Its Section 5 lists 111 values of $k<1000$ for which the existence of a regular Hadamard matrix of order $4k^2$ was still undetermined; all nine parameters (209, 253, 437, 473, 649, 737, 817, 913, 989) and 933 are on it (checked by script against the extracted list, 111 entries, sorted). The same section credits $k=311$ to Leung, Ma and Schmidt and settles $k=231$, 255, 399, 639, 651, 775, 799 and 987.
 
 ## Product theorems (theorem statements read)
 

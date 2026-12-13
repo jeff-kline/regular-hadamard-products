@@ -17,4 +17,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 The December 13 candidate checks used GNU Make 3.81, Apple clang 21.0.0, Python 3.9.6 with NumPy 2.0.2, and pdfTeX 1.40.22 (TeX Live 2021). The four targets took about 6, 12, 2 and 0.1 seconds on one core and matched their transcripts, which were produced before the candidate commit. Two builds of the PDF were byte-identical. A replay from a clean extraction of the candidate commit remains to be run. [Audit ledger](audit/LEDGER.md)
 
-The reading copy `paper/main.pdf` has SHA-256 `9676caa084bbe40beb34f79718c79832cd92db6edef62e8f0342eb266cda83c4`.
+The reading copy `paper/main.pdf` has SHA-256 `841bf5419db9b16394b9122a75ecfe61480c3e06f0e0752bab33476767c1fc4d`.

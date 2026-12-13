@@ -37,4 +37,4 @@ The author then approved a statement in the abstract and introduction that the n
 | Pre-publication prior-art rescan | Root agent (GitHub); Claude Sonnet, fresh context (web) | No overlap found; see [search log](P1-SEARCH-LOG.md) | Crnković 2018 list still inaccessible |
 | Clean-extraction replay of e41ef20 | Root agent | `make verify`: periods, products, design, tables MATCH (24 s); `make paper` twice: PDF identical to the recorded hash | Pass |
 
-Remaining before the repository becomes public: the author's decision on Crnković's 2018 list (obtain it, or accept the gap).
+Crnković's 2018 list: the author supplied the PDF; all nine parameters and 933 are among its 111 undetermined values (Section 5). Paper Sections 1 and 11, the README and the prior-art record updated.
