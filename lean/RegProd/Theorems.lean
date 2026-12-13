@@ -16,6 +16,21 @@ theorem regular_of_product {V G : Type*} [AddCommGroup V] [Fintype V] [Decidable
     (hR : RightCondition A) :
     ∃ H : Matrix (Fin 4 × (V × G)) (Fin 4 × (V × G)) ℤ,
       IsRegularHadamard H (2 * (t : ℤ) * (r : ℤ)) := by
-  sorry
+  have hs' := prodF_sign_and_sum t U hU A hA (r : ℤ) hs
+  have hcomp := prodF_complementary_of_right t r U hU A hA hcard hc hs hR
+  have hVc : Fintype.card V = t ^ 2 := by
+    obtain ⟨_, h, _, _⟩ := id hU
+    exact h
+  have hcard' : Fintype.card (V × G) = (t * r) ^ 2 := by
+    rw [Fintype.card_prod, hVc, hcard]
+    ring
+  obtain ⟨H, hH⟩ := gs_regular (t * r) hcard' (prodF U A) hs'.1 hcomp
+    (fun i => by rw [hs'.2 i]; exact (Nat.cast_mul t r).symm)
+  refine ⟨H, ?_⟩
+  have e : (2 * ((t * r : ℕ) : ℤ)) = 2 * (t : ℤ) * (r : ℤ) := by
+    rw [Nat.cast_mul]
+    ring
+  rw [← e]
+  exact hH
 
 end RegProd

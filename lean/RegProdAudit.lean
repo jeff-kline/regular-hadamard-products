@@ -10,3 +10,4 @@ import RegProd
 #print axioms RegProd.A3_complementary
 #print axioms RegProd.A3_sums
 #print axioms RegProd.A3_right
+#print axioms RegProd.instance3_regular
