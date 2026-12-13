@@ -37,3 +37,8 @@ import RegProd
 #print axioms RegProd.Plane.fourier_exists_primitive
 #print axioms RegProd.Plane.fourier_ray_sum
 #print axioms RegProd.Plane.gpow_card_add_one_plane
+#print axioms RegProd.exists_field_of_primePow
+#print axioms RegProd.build_ray
+#print axioms RegProd.Wfun_add_four
+#print axioms RegProd.K_skew
+#print axioms RegProd.K_sq00

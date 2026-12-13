@@ -12,3 +12,9 @@ import RegProd.Plane.LineSquare
 import RegProd.Plane.Fourier
 import RegProd.Build
 import RegProd.TierB
+import RegProd.Blocks
+import RegProd.Ray
+import RegProd.Lines
+import RegProd.KFacts
+import RegProd.Fourier5
+import RegProd.FieldAux

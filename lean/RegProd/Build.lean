@@ -78,7 +78,9 @@ def Kmat (z : F × F) : Matrix (Fin 4) (Fin 4) ℤ := fun i j =>
   (-1) ^ (i : ℕ) *
     (if (i : ℕ) ≤ (j : ℕ) then Wfun z ((j : ℕ) - (i : ℕ)) else -Wfun z ((j : ℕ) + 4 - (i : ℕ)))
 
-/-- The plane Fourier transform with the determinant pairing, coordinate `k`. -/
+/-- The plane Fourier transform with the determinant pairing, coordinate `k`.
+The pairing is ψ(det(y, d)), reversed relative to the paper's ψ(c det(v, x)); this is why
+`lemma5_fourier` carries −η(c). -/
 def fhat (ψ : AddChar F ℂ) (f : F × F → Fin 4 → ℤ) (k : Fin 4) (d : F × F) : ℂ :=
   ∑ y, (f y k : ℂ) * ψ (Plane.det y d)
 

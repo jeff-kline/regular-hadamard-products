@@ -115,7 +115,7 @@ theorem gpow_add_scalar_period {z : F × F} {c : F} {m : ℕ}
         c * ((gpow z r).1 * z.2 + (gpow z r).2 * z.1)
       ring
 
-private theorem gpow_blocks {z : F × F} {c : F} {m : ℕ}
+theorem gpow_blocks {z : F × F} {c : F} {m : ℕ}
     (h : gpow z m = (c, 0)) (r k : ℕ) :
     gpow z (m * k + r) = c ^ k • gpow z r := by
   induction k with
@@ -142,11 +142,11 @@ private theorem rayExpansion {z : F × F} {c : F} (hz : IsGen z)
   exact ⟨r, k, fun hk => hx (by simpa only [hk, zero_smul] using he.symm), he⟩
 
 /-- The extra input `none` accounts for the origin in the cardinality comparison. -/
-private def rayPoint (z : F × F) : Option (Fin (Fintype.card F + 1) × Fˣ) → F × F
+def rayPoint (z : F × F) : Option (Fin (Fintype.card F + 1) × Fˣ) → F × F
   | none => 0
   | some (r, u) => (u : F) • gpow z r
 
-private theorem rayPoint_injective {z : F × F} {c : F} (hz : IsGen z)
+theorem rayPoint_injective {z : F × F} {c : F} (hz : IsGen z)
     (h : gpow z (Fintype.card F + 1) = (c, 0)) : Function.Injective (rayPoint z) := by
   refine ((Fintype.bijective_iff_surjective_and_card (rayPoint z)).2 ?_).1
   constructor
@@ -159,7 +159,7 @@ private theorem rayPoint_injective {z : F × F} {c : F} (hz : IsGen z)
     rw [Fintype.card_eq_card_units_add_one F]
     ring
 
-private theorem rayCoordinates_unique {z : F × F} (hinj : Function.Injective (rayPoint z))
+theorem rayCoordinates_unique {z : F × F} (hinj : Function.Injective (rayPoint z))
     {i j : Fin (Fintype.card F + 1)} {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     (he : a • gpow z i = b • gpow z j) : i = j ∧ a = b := by
   let u := Units.mk0 a ha
