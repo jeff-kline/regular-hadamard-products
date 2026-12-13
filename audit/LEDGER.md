@@ -38,3 +38,5 @@ The author then approved a statement in the abstract and introduction that the n
 | Clean-extraction replay of e41ef20 | Root agent | `make verify`: periods, products, design, tables MATCH (24 s); `make paper` twice: PDF identical to the recorded hash | Pass |
 
 Crnković's 2018 list: the author supplied the PDF; all nine parameters and 933 are among its 111 undetermined values (Section 5). Paper Sections 1 and 11, the README and the prior-art record updated.
+| Lean formalization merged for version 1.0.0 | Root agent (Claude Opus); prover Claude Sonnet; statement reviews Claude Opus, fresh context | Theorem 1, Lemmas 3, 5 ($h=4$), 6, Proposition 4 both directions, the Section 7 reduction, six orders; no placeholders; 42 declarations on standard axioms only (run 49124531238). Both statement reviews PASS WITH NOTES, no required change | Author chose one version 1.0.0 bundling paper and Lean (2026-12-13); Role of AI and paper Section 12 updated |
+| P1 gap | Author | Holzmann–Kharaghani 2008 full text, Turyn 1974 and Craigen–Holzmann–Kharaghani 2002 not openly accessible | Author accepted the gap, 2026-12-13 |

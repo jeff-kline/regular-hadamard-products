@@ -1,4 +1,4 @@
-.PHONY: verify periods products design tables paper
+.PHONY: verify periods products design tables paper lean
 PYTHON ?= python3
 CXX ?= c++
 PDFLATEX ?= pdflatex
@@ -44,3 +44,7 @@ paper:
 	$(PDFLATEX) -halt-on-error -interaction=batchmode -output-directory=build paper/main.tex
 	$(PDFLATEX) -halt-on-error -interaction=batchmode -output-directory=build paper/main.tex
 	cp build/main.pdf paper/main.pdf
+
+# Lean formalization (needs elan); the workflow .github/workflows/lean.yml runs the same build.
+lean:
+	cd lean && lake exe cache get && lake build RegProd && lake env lean RegProdAudit.lean

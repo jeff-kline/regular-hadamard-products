@@ -9,6 +9,8 @@ From the repository root run `make verify PYTHON=/path/to/python3`. It needs mak
 
 The checks share their data with the paper; they confirm the printed tables and the stated identities, and no proof in the paper depends on them.
 
+**Lean.** The directory `lean/` builds with `lake build RegProd` (Lean v4.36.0, Mathlib v4.36.0, revision `fc4f59e`); `make lean` runs the build and `lake env lean RegProdAudit.lean`, which prints the axioms of each principal declaration. The workflow `.github/workflows/lean.yml` runs the same steps on GitHub and fails on any `sorry`, `admit`, `native_decide` or `axiom` declaration, or on any axiom other than `propext`, `Classical.choice` and `Quot.sound`. The expected report is in `evidence/lean.txt` (42 declarations). Run 49124531238 of the `lean` branch (commit `c8cf817`), whose Lean files differ from `lean/` only in one header comment of `RegProd/TierB.lean` and the package version, printed the same report and found no placeholders. The run on the candidate commit of the default branch is recorded below. [Lean README](lean/README.md) · [Statement review](audit/lean-fidelity.md)
+
 Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages geometry, amsmath, amsthm, amssymb, booktabs, xcolor, fancyhdr, hyperref), using three passes and a fixed timestamp.
 
 The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
@@ -17,4 +19,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 The December 13 candidate checks used GNU Make 3.81, Apple clang 21.0.0, Python 3.9.6 with NumPy 2.0.2, and pdfTeX 1.40.22 (TeX Live 2021). The four targets took about 6, 12, 2 and 0.1 seconds on one core and matched their transcripts, which were produced before the candidate commit. Two builds of the PDF were byte-identical. A replay from a clean extraction of the candidate commit remains to be run. [Audit ledger](audit/LEDGER.md)
 
-The reading copy `paper/main.pdf` has SHA-256 `841bf5419db9b16394b9122a75ecfe61480c3e06f0e0752bab33476767c1fc4d`.
+The reading copy `paper/main.pdf` has SHA-256 `6bc538ecce8723e9f2e07e264e49b26be24b261181a412d4106d1bca3242ea7a`.

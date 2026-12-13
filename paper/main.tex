@@ -9,7 +9,7 @@
 \hypersetup{pdftitle={Regular Hadamard matrices from products of two prime powers},pdfauthor={Jeffery Kline}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{ink}Regular Hadamard matrices from products of two prime powers}
-\fancyhead[R]{\small\sffamily\color{sea}Version 0.1.0}
+\fancyhead[R]{\small\sffamily\color{sea}Version 1.0.0}
 \fancyfoot[L]{\footnotesize\sffamily\color{sea}J. Kline\quad December 13, 2026}
 \fancyfoot[R]{\sffamily\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
@@ -38,7 +38,7 @@
 {\LARGE\bfseries\color{ink}Regular Hadamard matrices from products\\[4pt]of two prime powers\par}
 \vspace{10pt}
 {\large Jeffery Kline}\\[4pt]
-{\small December 13, 2026\quad Version 0.1.0}
+{\small December 13, 2026\quad Version 1.0.0}
 \end{center}
 \begin{abstract}
 We construct regular Hadamard matrices of order $4(pr)^2$ whenever $p$ and $r$ are prime powers congruent to $3$ modulo $8$. The Kronecker product of regular matrices of orders $4p^2$ and $4r^2$ has order $16(pr)^2$, four times as large. We instead combine a concentrated system of $T$-matrices on one finite plane with four sign functions on another before forming the Hadamard matrix. One identity between cross-correlations of the four sign functions makes the construction work with every concentrated system on a finite abelian group. For this product formula the identity is also necessary when the system has odd order greater than one. This gives regular Hadamard matrices of order $4(tr)^2$ whenever $t$ admits a concentrated system and $r$ is a prime power congruent to $3$ modulo $8$, or $r=7$ or $23$. The values $t=23$ and $t=311$ are examples. For each prime power $q$ congruent to $3$ modulo $8$, the same data give weakly amicable $T$-matrices of order $q^2$ in the sense of Holzmann and Kharaghani, and hence orthogonal designs of order $8q^2$ in eight variables, each of weight $q^2$ (Plotkin arrays). Theorem~1 and the case $t=23$ give regular Hadamard matrices of order $4k^2$ for nine parameters $k$ between $209$ and $989$ that Xia, Xia and Seberry listed as undetermined in 2007; we found no later construction of these orders in the sources we searched, and we believe they are new. Among products of two distinct primes, the first construction covers an asymptotic fraction $1/16$.
@@ -60,7 +60,7 @@ The four matrices have entries $U_i(v-u)$ indexed by $u,v\in V$. Their supports 
 \begin{theorem}\label{second}
 Suppose $t$ admits such a system. Then there is a regular Hadamard matrix of order $4(tr)^2$ for every $r\in\Q\cup\{7,23\}$ and for every prime power $r\equiv1\pmod4$.
 \end{theorem}
-\noindent The last case is classical. For $r\in\Q$, the gain is that a single construction at $r$ works with any such $t$. Section~\ref{eight} supplies examples beyond $\Q$. Section~\ref{weaksec} uses the same four-class data to construct orthogonal designs.
+\noindent The last case is classical. For $r\in\Q$, the gain is that a single construction at $r$ works with any such $t$. Section~\ref{eight} supplies examples beyond $\Q$. Section~\ref{weaksec} uses the same four-class data to construct orthogonal designs. Section~\ref{sec:lean} describes the Lean formalization.
 
 \parthead{Orders believed to be new.} The products $209$, $473$, $649$, $737$, $817$ and $913$ given by Theorem~\ref{main} are all the products of two distinct primes greater than $3$ and congruent to $3$ modulo $8$ below $1000$; Theorem~\ref{second} with $t=23$ adds $253$, $437$ and $989$. Xia, Xia and Seberry list all nine among the undetermined parameters below $1000$~\cite[Section~4.2]{XXS07}. In the sources we searched (Section~\ref{comparison}) we found no later construction of these orders, from $4\cdot209^2=174\,724$ to $4\cdot989^2=3\,912\,484$, and we believe they are new. All nine are also among the $111$ values of $k<1000$ that Crnkovi\'c listed as undetermined in 2018~\cite[Section~5]{Crn}. Above $1000$ no list records which parameters are open. The larger parameters of Theorems~\ref{main} and~\ref{second}, such as $2177=7\cdot311$ and $7153=23\cdot311$, lie outside the earlier families compared in Section~\ref{comparison}, but we make no claim about them.
 \newpage
@@ -372,9 +372,13 @@ All nine rows above, and $933$, are among the $111$ values of $k<1000$ listed as
 
 \parthead{Further questions.}
 A concentrated system at $71$ would give $213$ by Theorem~\ref{second}. A different route is to construct a right input satisfying~\eqref{right} at $71$ and use $t=3$. Either would go beyond the existence of a regular matrix at $71$ itself. A further question is whether one can preserve~\eqref{right} through multiplication so that the construction can be iterated.
+\sect{Lean formalization}\label{sec:lean}
+The directory \texttt{lean/} of the release repository contains a proof of Theorem~\ref{main} in Lean~4 with Mathlib~\cite{lean4,mathlib}. Its statement takes no hypotheses beyond those of Theorem~\ref{main}: for all prime powers $p,r\equiv3\pmod8$ it gives an integer matrix of order $4(pr)^2$ with entries $\pm1$, $HH\tr=4(pr)^2I$ and every row and column sum equal to $2pr$. Six further statements give this for the orders $4k^2$ with $k=209$, $473$, $649$, $737$, $817$ and $913$, written as numerals. The formal statements also cover Lemma~\ref{gs}, Proposition~\ref{dot} in both directions, the reduction at the start of Section~\ref{cert} for every concentrated system and every right factor, Lemma~\ref{trans} for $h=4$, and Lemma~\ref{source}. Condition~\eqref{right} is used in its matrix form. The cases $r=7,23$ and $r\equiv1\pmod4$ of Theorem~\ref{second}, Section~\ref{eight}, Theorems~\ref{weakt} and~\ref{count}, Proposition~\ref{separate} and the computations of Section~\ref{checks} are not formalized.
+
+The formalization writes $\F_{q^2}$ as pairs over $\F_q$ with $i^2=-1$ and pairs functions with the characters $y\mapsto\psi(\det(y,d))$. Its proof of Proposition~\ref{dot} does not use the Fourier transform. The autocorrelation of the product function at a shift $(y,v)$ equals $a_U(y)a_A(v)-c(y)e(v)$, where $a_U$ and $a_A$ are the autocorrelations of $U$ and $A$ and $c$ and $e$ are explicit cross-correlations; $e=0$ is equivalent to~\eqref{right}. For odd $t>1$ a parity count shows that $c(y)$ is odd for every $y\ne0$, which gives the converse. Its proof of Lemma~\ref{trans} obtains $K$ without the matrix $R$: it sums $\eta(\det(g^a,g^b))$ with alternating signs over the classes $b\equiv j\pmod4$, shows that the result is skew and satisfies $W_{j+4}=-W_j$, and reads $2a^2+b^2=q$ from the $(0,0)$ entry of $K^2$. Each formal theorem depends only on Lean's standard axioms.
 \newpage
 \parthead{Role of AI.}
-AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+AI assisted the derivations, the computer verification, the formalization, the literature search and the exposition under the author's direction. The Lean kernel checks the formal proofs; process-separated AI reviews compared the formal statements with this paper. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
 
 \begingroup\small
 \begin{thebibliography}{99}
@@ -389,6 +393,8 @@ AI assisted the derivations, the computer verification, the literature search an
 \bibitem{K933} J.~Kline, \href{https://doi.org/10.5281/zenodo.24377124}{A regular Hadamard matrix of order $4\cdot933^2$}, preprint and verification code, version 0.1.0 (2026), doi:10.5281/zenodo.24377124.
 \bibitem{LMS} K.~H.~Leung, S.~L.~Ma and B.~Schmidt, \href{https://doi.org/10.1016/j.jcta.2005.07.011}{New Hadamard matrices of order $4p^2$ obtained from Jacobi sums of order 16}, J.\ Combin.\ Theory Ser.~A \textbf{113} (2006), 822--838.
 \bibitem{MX} K.~Momihara and Q.~Xiang, \href{https://doi.org/10.1016/j.ffa.2019.101601}{Generalized constructions of Menon--Hadamard difference sets}, Finite Fields Appl.\ \textbf{61} (2020), 101601.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. \textbf{12699} (2021), 625--635.
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020, 367--381.
 \bibitem{vLS} J.~H.~van Lint and J.~J.~Seidel, Equilateral point sets in elliptic geometry, Indag.\ Math.\ \textbf{28} (1966), 335--348.
 \bibitem{WW} J.~Wallis and A.~L.~Whiteman, \href{https://doi.org/10.1017/S0004972700044993}{Some classes of Hadamard matrices with constant diagonal}, Bull.\ Austral.\ Math.\ Soc.\ \textbf{7} (1972), 233--249.
 \bibitem{XL} M.~Y.~Xia and G.~Liu, \href{https://www.sciencedirect.com/science/article/pii/009731659190065O}{An infinite class of supplementary difference sets and Williamson matrices}, J.~Combin. Theory Ser.~A \textbf{58} (1991), 310--317.
