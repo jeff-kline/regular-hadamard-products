@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.1 admitted 2026-12-13.** It corrects the description of the Lean formalization's scope in version 1.0.0; see [Corrections](CORRECTIONS.md). The archive has been verified. Independent expert review is pending. [Release record](ADMISSION.md)
+**Status: version 1.0.1 admitted 2026-12-13.** It corrects the description of the Lean formalization's scope in version 1.0.0; see [Corrections](CORRECTIONS.md). The archive has been verified. Independent expert review is pending. [Release record](ADMISSION.md) · Also on [Hexagon](https://hexagonmath.org/abs/2612.01808).
 
 We construct regular Hadamard matrices of order $4(pr)^2$ whenever $p$ and $r$ are prime powers congruent to 3 modulo 8. The Kronecker product of regular matrices of orders $4p^2$ and $4r^2$ has order $16(pr)^2$, four times as large. We instead combine a concentrated system of $T$-matrices on one finite plane with four sign functions on another before forming the Hadamard matrix.
 
@@ -43,4 +43,6 @@ Jeffery Kline directed the work and used AI in deriving, checking, formalizing a
 
 Jeffery Kline, *Regular Hadamard matrices from products of two prime powers*, version 1.0.1, [doi:10.5281/zenodo.25166454](https://doi.org/10.5281/zenodo.25166454). Version 1.0.0: [doi:10.5281/zenodo.25166206](https://doi.org/10.5281/zenodo.25166206). All versions: [doi:10.5281/zenodo.25166205](https://doi.org/10.5281/zenodo.25166205). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
-The paper and code are available under GPL-3.0-only. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
+The paper is also deposited on Hexagon as [hexagon:2612.01808](https://hexagonmath.org/abs/2612.01808) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
+The paper and code are available under GPL-3.0-only. The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0. [License](LICENSE) · [Citation metadata](CITATION.cff) · [Corrections and versions](CORRECTIONS.md)
